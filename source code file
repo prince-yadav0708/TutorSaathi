@@ -1,0 +1,1245 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TutorSaathi — Right Tutor. Safe Start. Better Learning.</title>
+  <meta name="description" content="Trusted home tuition discovery and matching platform connecting parents with identity-checked and skill-assessed home tutors." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+            coral: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E1B4B;
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(99, 102, 241, 0.32) 0%, transparent 50%),
+                  linear-gradient(135deg, #1E1B4B 0%, #2E1065 55%, #1E1B4B 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-coral-500 selection:text-white">
+
+  <!-- ==================================================================== -->
+  <!-- TOP INTERACTIVE ROLE PREVIEW BAR (FOR LIVE TESTING ON NETLIFY)       -->
+  <!-- ==================================================================== -->
+  <div class="bg-royal-950 text-indigo-100 text-xs py-2 px-4 border-b border-indigo-900/80">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-coral-500 to-amber-500 text-white shadow-sm">
+          ✨ Live Interactive MVP
+        </span>
+        <span class="hidden md:inline text-indigo-200/80">
+          Sample profiles are clearly labelled. Switch roles anytime to test Parent, Tutor & Admin workflows:
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-indigo-300 mr-1 font-medium">Instant Role Switch:</span>
+        <button onclick="switchRole('guest')" id="role-btn-guest" class="px-2.5 py-1 rounded-lg transition font-semibold bg-coral-500 text-white">
+          Public Visitor
+        </button>
+        <button onclick="switchRole('parent')" id="role-btn-parent" class="px-2.5 py-1 rounded-lg transition font-semibold bg-indigo-900/80 text-indigo-200 hover:bg-indigo-800">
+          Parent Dashboard
+        </button>
+        <button onclick="switchRole('tutor')" id="role-btn-tutor" class="px-2.5 py-1 rounded-lg transition font-semibold bg-indigo-900/80 text-indigo-200 hover:bg-indigo-800">
+          Tutor Dashboard
+        </button>
+        <button onclick="switchRole('admin')" id="role-btn-admin" class="px-2.5 py-1 rounded-lg transition font-semibold bg-indigo-900/80 text-amber-300 hover:bg-indigo-800">
+          🛡️ Admin Panel
+        </button>
+        <button onclick="navigateTo('architecture')" id="role-btn-arch" class="px-2.5 py-1 rounded-lg transition font-semibold bg-indigo-900/80 text-emerald-300 hover:bg-indigo-800">
+          🗄️ Supabase SQL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- PRIMARY NAVIGATION BAR                                               -->
+  <!-- ==================================================================== -->
+  <header class="sticky top-0 z-40 glass-card border-b border-indigo-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-royal-600 via-indigo-700 to-coral-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl font-extrabold font-display tracking-tight text-royal-950">
+              Tutor<span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-600 to-coral-500">Saathi</span>
+            </span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Verified Tuition
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">
+            Right Tutor. Safe Start. Better Learning.
+          </p>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-royal-950 text-white">Home</button>
+        <button onclick="navigateTo('find-tutors')" data-nav="find-tutors" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-royal-900 hover:bg-indigo-50">Find Tutors</button>
+        <button onclick="navigateTo('how-it-works')" data-nav="how-it-works" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-royal-900 hover:bg-indigo-50">How It Works</button>
+        <button onclick="navigateTo('become-tutor')" data-nav="become-tutor" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-royal-900 hover:bg-indigo-50">Become a Tutor</button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-royal-900 hover:bg-indigo-50">About Us</button>
+      </nav>
+
+      <!-- Auth / CTA Buttons -->
+      <div class="flex items-center gap-2.5" id="header-auth-area">
+        <!-- Dynamically rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="lg:hidden flex items-center justify-around border-t border-indigo-100 bg-white py-2 px-2 overflow-x-auto text-xs font-semibold">
+      <button onclick="navigateTo('home')" class="px-2.5 py-1 rounded-lg text-royal-950">Home</button>
+      <button onclick="navigateTo('find-tutors')" class="px-2.5 py-1 rounded-lg text-slate-600">Find Tutors</button>
+      <button onclick="navigateTo('how-it-works')" class="px-2.5 py-1 rounded-lg text-slate-600">How It Works</button>
+      <button onclick="navigateTo('become-tutor')" class="px-2.5 py-1 rounded-lg text-slate-600">Become Tutor</button>
+      <button onclick="navigateTo('about')" class="px-2.5 py-1 rounded-lg text-slate-600">About</button>
+    </div>
+  </header>
+
+  <!-- ==================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                                         -->
+  <!-- ==================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-royal-950 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-indigo-700 flex items-center gap-3">
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold">✓</span>
+    <p id="toast-text" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- DYNAMIC MAIN VIEWPORT                                                -->
+  <!-- ==================================================================== -->
+  <main id="app-viewport" class="flex-1"></main>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL OVERLAY CONTAINER                                              -->
+  <!-- ==================================================================== -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"></div>
+
+  <!-- ==================================================================== -->
+  <!-- FOOTER                                                               -->
+  <!-- ==================================================================== -->
+  <footer class="bg-royal-950 text-indigo-200/80 border-t border-indigo-900 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-royal-500 to-coral-500 flex items-center justify-center text-white shadow">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xl font-extrabold font-display text-white">
+              Tutor<span class="text-coral-500">Saathi</span>
+            </span>
+          </div>
+          <p class="text-amber-400 font-semibold text-sm mb-2">
+            Right Tutor. Safe Start. Better Learning.
+          </p>
+          <p class="text-xs text-indigo-200/70 leading-relaxed max-w-sm mb-4">
+            TutorSaathi connects parents with identity-checked, qualification-verified and skill-assessed home tutors. Compare demo lectures, start a structured 3–5 day trial, and track weekly learning progress with complete peace of mind.
+          </p>
+          <div class="bg-indigo-950/90 border border-indigo-800/80 rounded-2xl p-4 max-w-sm">
+            <p class="text-xs font-bold text-white mb-2 flex items-center gap-1.5">
+              <span>👨‍💻</span> Founder & Product Contact
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <a href="mailto:prince9452y@gmail.com" class="flex items-center gap-2 text-indigo-200 hover:text-coral-500 transition">
+                <span>✉️</span> prince9452y@gmail.com
+              </a>
+              <a href="https://www.linkedin.com/in/prince-y-82086644b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-indigo-200 hover:text-coral-500 transition">
+                <span>🔗</span> Connect with Prince Y. on LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parents -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">For Parents & Guardians</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('find-tutors')" class="hover:text-coral-500 transition">Search Verified Tutors</button></li>
+            <li><button onclick="navigateTo('how-it-works')" class="hover:text-coral-500 transition">How 3–5 Day Trials Work</button></li>
+            <li><button onclick="navigateTo('policies')" class="hover:text-coral-500 transition">Child Safety & Home Visit Rules</button></li>
+            <li><button onclick="switchRole('parent')" class="hover:text-coral-500 transition">Parent Dashboard Demo</button></li>
+          </ul>
+        </div>
+
+        <!-- Tutors -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">For Home Tutors</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('become-tutor')" class="hover:text-coral-500 transition">Register as Home Tutor</button></li>
+            <li><button onclick="navigateTo('how-it-works')" class="hover:text-coral-500 transition">100-Point Teaching Rubric</button></li>
+            <li><button onclick="switchRole('tutor')" class="hover:text-coral-500 transition">Tutor Workspace Demo</button></li>
+            <li><button onclick="navigateTo('architecture')" class="hover:text-coral-500 transition">Supabase RLS Architecture</button></li>
+          </ul>
+        </div>
+
+        <!-- Policies -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Governance & Policies</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('about')" class="hover:text-coral-500 transition">About Us & Mission</button></li>
+            <li><button onclick="navigateTo('policies')" class="hover:text-coral-500 transition">Privacy Policy (DPDP Aligned)</button></li>
+            <li><button onclick="navigateTo('policies')" class="hover:text-coral-500 transition">Terms & Conditions</button></li>
+            <li><button onclick="navigateTo('policies')" class="hover:text-coral-500 transition">Safety Guidelines</button></li>
+            <li><button onclick="navigateTo('policies')" class="hover:text-coral-500 transition">Refund & Cancellation Policy</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-indigo-900/80 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+        <p>© 2026 TutorSaathi EdTech Platform. Built for Transparent & Safe Home Learning.</p>
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+          🛡️ Zero Public Exposure of Private Tutor/Student IDs
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================================================================== -->
+  <!-- COMPLETE APPLICATION LOGIC & STATE ENGINE                            -->
+  <!-- ==================================================================== -->
+  <script>
+    // ----------------------------------------------------------------------
+    // 1. SAMPLE DATA STORE (CLEARLY LABELLED SAMPLE DATA)
+    // ----------------------------------------------------------------------
+    const state = {
+      activePage: 'home',
+      currentRole: 'guest', // 'guest' | 'parent' | 'tutor' | 'admin'
+      activeTutorId: 'tut-102',
+      adminSelectedTutorId: 'tut-103',
+      savedTutorIds: ['tut-101'],
+      parentUser: {
+        id: 'par-1',
+        fullName: 'Saurabh Gupta (Sample Parent)',
+        email: 'saurabh.parent@example.com',
+        phone: '+91 98390 XXXXX',
+        city: 'Kanpur',
+        locality: 'Swaroop Nagar',
+        childName: 'Aarav Gupta',
+        childClass: 10,
+        childBoard: 'CBSE'
+      },
+      platformSettings: {
+        commissionPercent: 15,
+        assistedMatchingFeeInr: 499,
+        maxReplacementsAllowed: 1,
+        promoDiscountPercent: 10
+      },
+      filters: {
+        classLevel: 'All',
+        subject: 'All',
+        board: 'All',
+        localityQuery: '',
+        maxDistanceKm: 10,
+        maxMonthlyFee: 6000,
+        onlyStrictlyVerified: false,
+        sortBy: 'Most Relevant'
+      },
+      tutors: [
+        {
+          id: 'tut-101',
+          isSampleProfile: true,
+          name: 'Dr. Ananya Sharma (Sample Profile)',
+          photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+          qualification: 'Ph.D. in Physics, M.Sc. (Gold Medalist)',
+          institution: 'IIT Kanpur',
+          experienceYears: 8,
+          subjects: ['Physics', 'Mathematics'],
+          classesTaught: [9, 10, 11, 12],
+          boards: ['CBSE', 'ICSE'],
+          languages: ['English', 'Hindi'],
+          city: 'Kanpur',
+          locality: 'Swaroop Nagar',
+          pinCode: '208002',
+          approxDistanceKm: 1.8,
+          maxTravelKm: 6,
+          monthlyFee: 4500,
+          availableTimings: ['4:00 PM - 6:00 PM', '6:30 PM - 8:30 PM'],
+          availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+          bio: 'Dedicated Physics & Mathematics educator focusing on deep conceptual clarity, numerical problem-solving, and board exam readiness for Classes 9 to 12.',
+          overallStatus: 'Verified',
+          verifications: {
+            identity: 'Approved',
+            qualification: 'Approved',
+            experience: 'Approved',
+            subjectAssessment: 'Approved',
+            teachingDemo: 'Approved',
+            backgroundScreening: 'Approved'
+          },
+          assessment: {
+            evaluated: true,
+            evaluatorName: 'Academic Panel - TutorSaathi (Sample)',
+            evaluatedAt: '2026-01-14',
+            subjectKnowledge: 24,
+            conceptExplanation: 23,
+            communication: 18,
+            studentEngagement: 14,
+            doubtSolving: 14,
+            notes: 'Strong analytical pedagogy; breaks down complex kinematics and calculus concepts using real-world diagrams.'
+          },
+          videos: [
+            {
+              id: 'vid-1',
+              title: 'Introduction & Teaching Methodology',
+              topic: 'How I structure home tuition & weekly revision tests',
+              duration: '02:15',
+              subject: 'General',
+              classLevel: 'Classes 9-12',
+              videoType: 'Intro',
+              keyTakeaways: ['Diagnostic first session', 'Custom formula sheets', 'Bi-weekly parent sync']
+            },
+            {
+              id: 'vid-2',
+              title: 'Demo 1: Laws of Motion & Free Body Diagrams',
+              topic: 'Resolving forces on an inclined plane without memorisation',
+              duration: '06:40',
+              subject: 'Physics',
+              classLevel: 'Class 11',
+              videoType: 'Demo Lecture',
+              keyTakeaways: ['Step-by-step vector resolution', 'Common exam pitfalls', '3 solved numericals']
+            },
+            {
+              id: 'vid-3',
+              title: 'Demo 2: Quadratic Equations & Nature of Roots',
+              topic: 'Visualising the discriminant graphically',
+              duration: '05:50',
+              subject: 'Mathematics',
+              classLevel: 'Class 10',
+              videoType: 'Demo Lecture',
+              keyTakeaways: ['Parabola vertex intuition', 'Fast factorisation check']
+            }
+          ],
+          reviews: [
+            {
+              id: 'rev-1',
+              parentName: 'Rajeshwari Verma (Sample Review)',
+              childClass: 'Class 11 CBSE',
+              subject: 'Physics',
+              rating: 5,
+              comment: 'Sample Demonstration Review: Helped my son overcome his fear of Class 11 Physics derivations within two months of structured sessions.',
+              date: '2026-01-28'
+            }
+          ]
+        },
+        {
+          id: 'tut-102',
+          isSampleProfile: true,
+          name: 'Rohan Srivastava (Sample Profile)',
+          photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+          qualification: 'B.Tech (Mechanical), B.Ed.',
+          institution: 'HBTU Kanpur',
+          experienceYears: 5,
+          subjects: ['Mathematics', 'Science', 'Computer Science'],
+          classesTaught: [6, 7, 8, 9, 10],
+          boards: ['CBSE', 'ICSE', 'State Board'],
+          languages: ['English', 'Hindi'],
+          city: 'Kanpur',
+          locality: 'Kakadeo',
+          pinCode: '208025',
+          approxDistanceKm: 2.5,
+          maxTravelKm: 8,
+          monthlyFee: 3200,
+          availableTimings: ['3:30 PM - 5:30 PM', '5:30 PM - 7:30 PM'],
+          availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          bio: 'Patient and structured middle-to-high school tutor specialising in foundational Mathematics, ICSE Java/Python basics, and middle-school Science.',
+          overallStatus: 'Verified',
+          verifications: {
+            identity: 'Approved',
+            qualification: 'Approved',
+            experience: 'Approved',
+            subjectAssessment: 'Approved',
+            teachingDemo: 'Approved',
+            backgroundScreening: 'Pending'
+          },
+          assessment: {
+            evaluated: true,
+            evaluatorName: 'Academic Panel - TutorSaathi (Sample)',
+            evaluatedAt: '2026-01-19',
+            subjectKnowledge: 22,
+            conceptExplanation: 23,
+            communication: 18,
+            studentEngagement: 13,
+            doubtSolving: 13,
+            notes: 'Very patient with middle school learners; uses interactive coding examples and daily worksheet practice.'
+          },
+          videos: [
+            {
+              id: 'vid-201',
+              title: 'Tutor Introduction & Study Plan',
+              topic: 'Building daily study habits for Class 6-10 students',
+              duration: '01:55',
+              subject: 'General',
+              classLevel: 'Classes 6-10',
+              videoType: 'Intro',
+              keyTakeaways: ['Daily 20-min practice routine', 'Homework tracking notebook']
+            },
+            {
+              id: 'vid-202',
+              title: 'Demo 1: Trigonometry Ratios Made Simple',
+              topic: 'Understanding right-triangle ratios and identities',
+              duration: '07:10',
+              subject: 'Mathematics',
+              classLevel: 'Class 10',
+              videoType: 'Demo Lecture',
+              keyTakeaways: ['Zero-rote ratio table trick', 'Height & distance applications']
+            }
+          ],
+          reviews: [
+            {
+              id: 'rev-2',
+              parentName: 'Amitabh Mishra (Sample Review)',
+              childClass: 'Class 9 ICSE',
+              subject: 'Mathematics & Computer Applications',
+              rating: 4,
+              comment: 'Sample Demonstration Review: Punctual and shares clear weekly updates on completed chapters.',
+              date: '2026-02-02'
+            }
+          ]
+        },
+        {
+          id: 'tut-103',
+          isSampleProfile: true,
+          name: 'Meera Joshi (Sample Profile)',
+          photo: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=400&q=80',
+          qualification: 'M.A. English Literature, B.Ed. (CTET Qualified)',
+          institution: 'CSJM University',
+          experienceYears: 6,
+          subjects: ['English', 'Social Studies', 'Hindi', 'All Subjects (Primary)'],
+          classesTaught: [1, 2, 3, 4, 5, 6, 7, 8],
+          boards: ['CBSE', 'ICSE', 'State Board'],
+          languages: ['English', 'Hindi'],
+          city: 'Kanpur',
+          locality: 'Civil Lines',
+          pinCode: '208001',
+          approxDistanceKm: 3.1,
+          maxTravelKm: 5,
+          monthlyFee: 2800,
+          availableTimings: ['2:30 PM - 4:30 PM', '4:30 PM - 6:30 PM'],
+          availableDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+          bio: 'Warm and engaging primary and middle school educator focusing on reading fluency, grammar composition, handwriting improvement, and foundational curiosity.',
+          overallStatus: 'Under Review',
+          verifications: {
+            identity: 'Approved',
+            qualification: 'Approved',
+            experience: 'Pending',
+            subjectAssessment: 'Approved',
+            teachingDemo: 'Pending',
+            backgroundScreening: 'Not Submitted'
+          },
+          assessment: {
+            evaluated: true,
+            evaluatorName: 'Academic Panel - TutorSaathi (Sample)',
+            evaluatedAt: '2026-02-05',
+            subjectKnowledge: 22,
+            conceptExplanation: 21,
+            communication: 19,
+            studentEngagement: 14,
+            doubtSolving: 12,
+            notes: 'Excellent spoken communication and child-friendly storytelling skills. Demo video 2 awaiting moderation.'
+          },
+          videos: [
+            {
+              id: 'vid-301',
+              title: 'Introduction to Primary & Middle School Coaching',
+              topic: 'Making grammar and reading joyful for young learners',
+              duration: '02:05',
+              subject: 'English',
+              classLevel: 'Classes 1-8',
+              videoType: 'Intro',
+              keyTakeaways: ['Phonics & vocabulary games', 'Structured writing templates']
+            }
+          ],
+          reviews: []
+        },
+        {
+          id: 'tut-104',
+          isSampleProfile: true,
+          name: 'Vikramaditya Singh (Sample Profile)',
+          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+          qualification: 'M.Com, CA Inter',
+          institution: 'University of Lucknow',
+          experienceYears: 4,
+          subjects: ['Accountancy', 'Economics', 'Business Studies', 'Mathematics'],
+          classesTaught: [11, 12],
+          boards: ['CBSE', 'ICSE', 'State Board'],
+          languages: ['English', 'Hindi'],
+          city: 'Kanpur',
+          locality: 'Kidwai Nagar',
+          pinCode: '208011',
+          approxDistanceKm: 4.2,
+          maxTravelKm: 10,
+          monthlyFee: 4000,
+          availableTimings: ['5:00 PM - 7:00 PM', '7:00 PM - 9:00 PM'],
+          availableDays: ['Mon', 'Wed', 'Fri', 'Sat'],
+          bio: 'Commerce specialist for Class 11 & 12 helping students master Balance Sheets, Partnership Accounts, Macroeconomics, and practical case studies.',
+          overallStatus: 'Application Submitted',
+          verifications: {
+            identity: 'Approved',
+            qualification: 'Pending',
+            experience: 'Pending',
+            subjectAssessment: 'Pending',
+            teachingDemo: 'Pending',
+            backgroundScreening: 'Not Submitted'
+          },
+          assessment: {
+            evaluated: false,
+            subjectKnowledge: 0,
+            conceptExplanation: 0,
+            communication: 0,
+            studentEngagement: 0,
+            doubtSolving: 0
+          },
+          videos: [
+            {
+              id: 'vid-401',
+              title: 'Intro: Commerce Stream Strategy',
+              topic: 'Scoring 95+ in Accountancy & Economics',
+              duration: '02:00',
+              subject: 'Accountancy',
+              classLevel: 'Classes 11-12',
+              videoType: 'Intro',
+              keyTakeaways: ['Journal entry logic over rote rules', 'Graph precision in Economics']
+            }
+          ],
+          reviews: []
+        }
+      ],
+      bookings: [
+        {
+          id: 'bk-901',
+          parentId: 'par-1',
+          parentName: 'Saurabh Gupta (Sample Parent)',
+          studentName: 'Aarav Gupta',
+          studentClass: 10,
+          board: 'CBSE',
+          subject: 'Mathematics',
+          tutorId: 'tut-101',
+          tutorName: 'Dr. Ananya Sharma (Sample Profile)',
+          preferredDate: '2026-03-02',
+          preferredTime: '4:00 PM - 5:00 PM',
+          locality: 'Swaroop Nagar, Kanpur',
+          status: 'Confirmed',
+          checkInTime: '16:02 IST (Verified OTP Check-in)'
+        },
+        {
+          id: 'bk-902',
+          parentId: 'par-1',
+          parentName: 'Saurabh Gupta (Sample Parent)',
+          studentName: 'Aarav Gupta',
+          studentClass: 10,
+          board: 'CBSE',
+          subject: 'Science',
+          tutorId: 'tut-102',
+          tutorName: 'Rohan Srivastava (Sample Profile)',
+          preferredDate: '2026-02-20',
+          preferredTime: '5:30 PM - 6:30 PM',
+          locality: 'Swaroop Nagar, Kanpur',
+          status: 'Completed',
+          checkInTime: '17:29 IST',
+          checkOutTime: '18:34 IST'
+        }
+      ],
+      trials: [
+        {
+          id: 'tr-501',
+          bookingId: 'bk-902',
+          parentName: 'Saurabh Gupta (Sample Parent)',
+          studentName: 'Aarav Gupta',
+          tutorId: 'tut-102',
+          tutorName: 'Rohan Srivastava (Sample Profile)',
+          subject: 'Science & Mathematics',
+          startDate: '2026-02-22',
+          endDate: '2026-02-26',
+          agreedSessions: 4,
+          completedSessions: 3,
+          trialFeeTerms: 'First Demo Free • 4-Day Fit Trial @ Pro-rata ₹450 total (Adjustable in Monthly Fee if continued; 100% Refundable if cancelled after Day 1)',
+          status: 'Active Trial'
+        }
+      ],
+      replacements: [
+        {
+          id: 'rep-101',
+          parentName: 'Neha Agarwal (Sample Parent)',
+          originalTutorName: 'Meera Joshi (Sample Profile)',
+          subject: 'English & Social Studies',
+          reasonCategory: 'Timing problem',
+          details: 'Child’s school football coaching shifted to 4:30 PM; need an evening slot after 6:30 PM.',
+          status: 'Open'
+        }
+      ],
+      progressReports: [
+        {
+          id: 'pr-301',
+          studentName: 'Aarav Gupta',
+          studentClass: 10,
+          tutorId: 'tut-102',
+          tutorName: 'Rohan Srivastava (Sample Profile)',
+          subject: 'Science (Physics & Chemistry)',
+          weekEnding: '2026-02-25',
+          attendanceCount: 3,
+          totalScheduled: 3,
+          topicsCompleted: ['Ohm’s Law & Resistivity', 'Series & Parallel Combination Numericals', 'Chemical Equations Balancing'],
+          homeworkStatus: 'Completed On Time',
+          teacherFeedback: 'Aarav showed strong improvement in circuit diagram simplification. Needs 15 mins daily revision of valency tables.'
+        }
+      ],
+      messages: [
+        {
+          tutorId: 'tut-101',
+          sender: 'System',
+          text: 'Guarded Communication Channel Active: For child safety, residential addresses and personal phone numbers are masked until a Demo Booking is confirmed by the parent guardian.',
+          timestamp: 'Yesterday, 10:15 AM'
+        },
+        {
+          tutorId: 'tut-101',
+          sender: 'Parent',
+          text: 'Hello Dr. Ananya, Aarav needs help with Class 10 CBSE Physics and Trigonometry numericals. Are you available at 4 PM on Mon, Wed, Fri?',
+          timestamp: 'Yesterday, 10:18 AM'
+        },
+        {
+          tutorId: 'tut-101',
+          sender: 'Tutor',
+          text: 'Namaste Saurabh ji! Yes, the 4:00 PM slot in Swaroop Nagar works well. Let us start with a 45-minute diagnostic demo session.',
+          timestamp: 'Yesterday, 11:02 AM'
+        }
+      ]
+    };
+
+    // ----------------------------------------------------------------------
+    // 2. HELPER FUNCTIONS
+    // ----------------------------------------------------------------------
+    function getAssessmentTotal(a) {
+      if (!a || !a.evaluated) return 0;
+      return a.subjectKnowledge + a.conceptExplanation + a.communication + a.studentEngagement + a.doubtSolving;
+    }
+
+    function getApprovedCount(v) {
+      return Object.values(v).filter(s => s === 'Approved').length;
+    }
+
+    function isStrictlyVerified(tutor) {
+      return (
+        tutor.overallStatus === 'Verified' &&
+        tutor.verifications.identity === 'Approved' &&
+        tutor.verifications.qualification === 'Approved' &&
+        tutor.verifications.subjectAssessment === 'Approved' &&
+        tutor.verifications.teachingDemo === 'Approved'
+      );
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-container');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => {
+        el.classList.add('hidden');
+      }, 4000);
+    }
+
+    function switchRole(role) {
+      state.currentRole = role;
+      if (role === 'guest') {
+        state.activePage = 'home';
+      } else {
+        state.activePage = 'dashboard';
+      }
+      renderApp();
+      showToast(role === 'guest' ? 'Viewing as Public Visitor' : `Switched workspace to ${role.toUpperCase()} Dashboard`);
+    }
+
+    function navigateTo(page) {
+      state.activePage = page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function toggleSaveTutor(tutorId) {
+      if (state.savedTutorIds.includes(tutorId)) {
+        state.savedTutorIds = state.savedTutorIds.filter(id => id !== tutorId);
+        showToast('Removed tutor from your shortlist');
+      } else {
+        state.savedTutorIds.push(tutorId);
+        showToast('Tutor saved to your comparison shortlist!');
+      }
+      renderApp();
+    }
+
+    // ----------------------------------------------------------------------
+    // 3. RULE-BASED MATCHING ENGINE
+    // ----------------------------------------------------------------------
+    function getMatchedTutors() {
+      const f = state.filters;
+      return state.tutors
+        .filter(t => t.overallStatus !== 'Suspended' && t.overallStatus !== 'Rejected')
+        .map(tutor => {
+          let score = 0;
+          const reasons = [];
+
+          if (isStrictlyVerified(tutor)) {
+            score += 30;
+            reasons.push('Multi-Level Verified');
+          } else if (tutor.verifications.identity === 'Approved') {
+            score += 10;
+            reasons.push('ID Checked');
+          }
+
+          if (f.classLevel !== 'All') {
+            const c = Number(f.classLevel);
+            if (tutor.classesTaught.includes(c)) {
+              score += 20;
+              reasons.push(`Class ${c}`);
+            } else return null;
+          }
+
+          if (f.subject !== 'All') {
+            const hasSub = tutor.subjects.some(s => s.toLowerCase().includes(f.subject.toLowerCase()));
+            if (hasSub) {
+              score += 25;
+              reasons.push(`${f.subject}`);
+            } else return null;
+          }
+
+          if (f.board !== 'All') {
+            if (tutor.boards.includes(f.board)) {
+              score += 15;
+              reasons.push(`${f.board}`);
+            } else return null;
+          }
+
+          if (tutor.approxDistanceKm > f.maxDistanceKm) return null;
+          score += Math.max(0, 15 - tutor.approxDistanceKm * 2);
+
+          if (f.localityQuery.trim()) {
+            const q = f.localityQuery.toLowerCase();
+            if (tutor.locality.toLowerCase().includes(q) || tutor.pinCode.includes(q)) {
+              score += 15;
+              reasons.push(`Near ${tutor.locality}`);
+            }
+          }
+
+          if (tutor.monthlyFee > f.maxMonthlyFee) return null;
+          score += 10;
+
+          if (f.onlyStrictlyVerified && !isStrictlyVerified(tutor)) return null;
+
+          return {
+            tutor,
+            matchScore: Math.min(99, Math.round(score)),
+            matchReasons: reasons
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => {
+          if (f.sortBy === 'Nearest') return a.tutor.approxDistanceKm - b.tutor.approxDistanceKm;
+          if (f.sortBy === 'Lowest Fees') return a.tutor.monthlyFee - b.tutor.monthlyFee;
+          if (f.sortBy === 'Highest Experience') return b.tutor.experienceYears - a.tutor.experienceYears;
+          return b.matchScore - a.matchScore;
+        });
+    }
+
+    // ----------------------------------------------------------------------
+    // 4. RENDER TUTOR CARD HTML
+    // ----------------------------------------------------------------------
+    function renderTutorCardHTML(tutor, matchScore, matchReasons) {
+      const verified = isStrictlyVerified(tutor);
+      const approvedCount = getApprovedCount(tutor.verifications);
+      const totalScore = getAssessmentTotal(tutor.assessment);
+      const isSaved = state.savedTutorIds.includes(tutor.id);
+
+      return `
+        <div class="bg-white rounded-3xl border border-indigo-100 shadow-sm hover:shadow-xl hover:border-royal-500/40 transition-all duration-200 flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Status Top Bar -->
+            <div class="px-5 py-3 bg-indigo-50/50 border-b border-indigo-100/80 flex items-center justify-between text-xs">
+              ${verified
+                ? `<span class="inline-flex items-center gap-1.5 font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    🛡️ Verified Tutor (${approvedCount}/6 Checks)
+                   </span>`
+                : `<span class="inline-flex items-center gap-1.5 font-semibold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                    ⏳ ${tutor.overallStatus} (${approvedCount}/6 Checks)
+                   </span>`
+              }
+              <div class="flex items-center gap-2">
+                ${matchScore !== undefined
+                  ? `<span class="text-[11px] font-bold text-royal-700 bg-royal-50 px-2.5 py-0.5 rounded-full border border-royal-200">${matchScore}% Match</span>`
+                  : ''
+                }
+                <button onclick="toggleSaveTutor('${tutor.id}')" title="Save Tutor" class="p-1.5 rounded-xl border transition ${isSaved ? 'bg-rose-50 border-rose-200 text-rose-600' : 'bg-white border-slate-200 text-slate-400 hover:text-royal-600'}">
+                  ♥
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Body -->
+            <div class="p-5">
+              <div class="flex items-start gap-4">
+                <img src="${tutor.photo}" alt="${tutor.name}" onerror="this.src='https://placehold.co/120x120/1e1b4b/f97316?text=Tutor'" class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-100 shrink-0 shadow-sm" />
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-base font-bold font-display text-royal-950 truncate">${tutor.name}</h3>
+                  <p class="text-xs text-royal-700 font-semibold truncate">${tutor.qualification}</p>
+                  <p class="text-[11px] text-slate-500 truncate">${tutor.institution}</p>
+                  <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs">
+                    <span class="font-semibold text-slate-700">📍 ${tutor.locality} (~${tutor.approxDistanceKm} km)</span>
+                    <span class="text-slate-300">•</span>
+                    <span class="font-semibold text-slate-700">${tutor.experienceYears} yrs exp</span>
+                  </div>
+                </div>
+              </div>
+
+              ${matchReasons && matchReasons.length > 0 ? `
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  ${matchReasons.map(r => `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-royal-800 border border-indigo-100">✓ ${r}</span>`).join('')}
+                </div>
+              ` : ''}
+
+              <div class="mt-4 space-y-1.5 text-xs text-slate-600">
+                <p><strong class="text-royal-950">Subjects:</strong> ${tutor.subjects.join(', ')}</p>
+                <p><strong class="text-royal-950">Classes & Boards:</strong> Class ${Math.min(...tutor.classesTaught)}–${Math.max(...tutor.classesTaught)} (${tutor.boards.join(', ')})</p>
+                <p><strong class="text-royal-950">Timings:</strong> ${tutor.availableTimings[0]} (${tutor.availableDays.join(', ')})</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div>
+                  <span class="text-slate-500">Teaching Rubric: </span>
+                  ${tutor.assessment.evaluated
+                    ? `<span class="font-extrabold text-royal-900 bg-indigo-50 px-2 py-0.5 rounded-md">${totalScore}/100 pts</span>`
+                    : `<span class="text-amber-700 font-semibold">Pending Evaluation</span>`
+                  }
+                </div>
+                ${tutor.videos.length > 0 ? `
+                  <button onclick="openVideoModal('${tutor.id}', 0)" class="inline-flex items-center gap-1 text-coral-600 hover:text-coral-700 font-bold">
+                    ▶ Watch Demo (${tutor.videos.length})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="px-5 py-3.5 bg-indigo-50/40 border-t border-indigo-100 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] text-slate-500 block">Monthly Fee</span>
+              <span class="text-lg font-extrabold font-display text-royal-950">₹${tutor.monthlyFee.toLocaleString()}</span>
+              <span class="text-[11px] text-slate-500">/mo</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openTutorProfileModal('${tutor.id}')" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-royal-900 font-bold text-xs transition">
+                View Profile
+              </button>
+              <button onclick="openBookingModal('${tutor.id}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-bold text-xs shadow-sm shadow-coral-500/20 transition">
+                Book Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----------------------------------------------------------------------
+    // 5. PAGE VIEWS
+    // ----------------------------------------------------------------------
+    function renderHomePage() {
+      const f = state.filters;
+      return `
+        <!-- HERO SECTION -->
+        <section class="hero-gradient text-white py-14 lg:py-20 relative overflow-hidden">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-bold backdrop-blur-sm">
+                  🛡️ Identity-Checked & Skill-Assessed Home Tutors
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold font-display tracking-tight leading-tight">
+                  Find the Right Home Tutor for Your Child.
+                </h1>
+                <p class="text-base sm:text-lg text-indigo-100/90 leading-relaxed max-w-2xl">
+                  Discover qualified, verified and experienced tutors near you. Compare their profiles, watch demo lessons and choose the right teacher with confidence.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                  <button onclick="navigateTo('find-tutors')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-coral-500 to-amber-500 hover:from-coral-600 hover:to-amber-600 text-white font-bold text-sm shadow-xl shadow-coral-500/25 transition">
+                    🔍 Find a Tutor
+                  </button>
+                  <button onclick="navigateTo('become-tutor')" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
+                    🎓 Become a Tutor
+                  </button>
+                </div>
+
+                <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/15 max-w-lg text-xs text-indigo-200">
+                  <div>
+                    <p class="text-amber-400 font-extrabold text-base">6-Category</p>
+                    <p>Verification Framework</p>
+                  </div>
+                  <div>
+                    <p class="text-amber-400 font-extrabold text-base">100-Point</p>
+                    <p>Teaching Evaluation</p>
+                  </div>
+                  <div>
+                    <p class="text-amber-400 font-extrabold text-base">3–5 Day</p>
+                    <p>Structured Fit Trial</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Search Card -->
+              <div class="lg:col-span-5">
+                <div class="bg-white text-royal-950 rounded-3xl p-6 shadow-2xl border border-indigo-100">
+                  <div class="flex items-center justify-between mb-4">
+                    <div>
+                      <h2 class="text-lg font-extrabold font-display text-royal-950">Quick Tutor Match</h2>
+                      <p class="text-xs text-slate-500">Filter by class, subject, locality & budget</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      100% Free Search
+                    </span>
+                  </div>
+
+                  <div class="space-y-3.5">
+                    <div>
+                      <label class="block text-xs font-bold text-royal-900 mb-1">Select Class (1–12)</label>
+                      <select onchange="state.filters.classLevel = this.value" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-royal-600 focus:outline-none">
+                        <option value="All">All Classes (Class 1 to 12)</option>
+                        ${[1,2,3,4,5,6,7,8,9,10,11,12].map(c => `<option value="${c}" ${f.classLevel == c ? 'selected' : ''}>Class ${c}</option>`).join('')}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-royal-900 mb-1">Select Subject</label>
+                      <select onchange="state.filters.subject = this.value" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-royal-600 focus:outline-none">
+                        <option value="All">All Subjects</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Science">Science (Physics/Chem/Bio)</option>
+                        <option value="English">English</option>
+                        <option value="Computer Science">Computer Science / Coding</option>
+                        <option value="Accountancy">Accountancy & Commerce</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-royal-900 mb-1">Enter Locality or PIN Code</label>
+                      <input type="text" placeholder="e.g., Swaroop Nagar, Kakadeo, 208002" value="${f.localityQuery}" oninput="state.filters.localityQuery = this.value" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-royal-600 focus:outline-none" />
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between text-xs font-bold text-royal-900 mb-1">
+                        <span>Preferred Monthly Budget</span>
+                        <span id="hero-budget-label" class="text-coral-600">Up to ₹${f.maxMonthlyFee}/mo</span>
+                      </div>
+                      <input type="range" min="1500" max="8000" step="500" value="${f.maxMonthlyFee}" oninput="state.filters.maxMonthlyFee = Number(this.value); document.getElementById('hero-budget-label').textContent = 'Up to ₹' + this.value + '/mo'" class="w-full accent-coral-500" />
+                    </div>
+
+                    <button onclick="navigateTo('find-tutors')" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm shadow-lg shadow-royal-600/25 transition mt-2">
+                      Search Matching Tutors →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHY CHOOSE TUTORSAATHI (6 FEATURE CARDS) -->
+        <section class="py-16 bg-white border-b border-indigo-100">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+              <span class="text-xs font-bold uppercase tracking-wider text-royal-700 bg-royal-50 px-3.5 py-1 rounded-full border border-royal-200">
+                Built for Confident Parent Decisions
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-royal-950 mt-3">
+                Why Parents Choose TutorSaathi Over Classified Listings
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-2">
+                We do not just list random phone numbers. Every step—from verification to weekly learning reports—is built for child safety and academic clarity.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${[
+                { icon: '🛡️', title: 'Verified Tutor Profiles', desc: 'Category-wise checks for government identity, highest university qualification, teaching experience, and 100-point pedagogical rubric.' },
+                { icon: '🎬', title: 'Demo Teaching Videos', desc: 'Watch each tutor’s introduction and 2 actual topic explanation videos before booking an in-home demo lecture.' },
+                { icon: '📍', title: 'Smart Local Tutor Matching', desc: 'Rule-based matching by class, CBSE/ICSE/State board, locality travel radius, and budget—with transparent explanation.' },
+                { icon: '🗓️', title: 'Trial Before Commitment', desc: 'Start with a demo and a structured 3–5 day tutor-fit trial with clear upfront fee and cancellation conditions.' },
+                { icon: '🔄', title: 'Tutor Replacement Assistance', desc: 'If teaching compatibility or schedule does not fit during or after trial, request a hassle-free matched replacement.' },
+                { icon: '📊', title: 'Student Learning Progress Reports', desc: 'Track session check-in/out attendance, completed syllabus topics, homework status, and weekly teacher feedback.' }
+              ].map(card => `
+                <div class="bg-[#FAF9F6] hover:bg-white rounded-3xl p-6 border border-indigo-100 hover:border-coral-500/50 hover:shadow-xl transition group">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-royal-950 to-royal-700 text-white text-xl flex items-center justify-center mb-4 shadow-md group-hover:from-coral-500 group-hover:to-amber-500 transition">
+                    ${card.icon}
+                  </div>
+                  <h3 class="text-base font-bold font-display text-royal-950 mb-2">${card.title}</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">${card.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- HOW IT WORKS (4 STEPS) -->
+        <section class="py-16 bg-indigo-50/40 border-b border-indigo-100">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+              <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-royal-950">
+                How TutorSaathi Works in 4 Structured Steps
+              </h2>
+              <p class="text-sm text-slate-600 mt-2">A transparent parent-to-tutor journey with zero guesswork.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${[
+                { step: '01', title: "Enter Child's Tuition Requirements", desc: 'Select class, education board, subjects, locality, preferred timings and monthly fee range.' },
+                { step: '02', title: 'Compare Suitable Tutor Profiles', desc: 'Review individual verification badges, 100-point teaching assessment scores, and approximate travel distance.' },
+                { step: '03', title: 'Watch Demo Lectures & Book a Demo', desc: 'Preview pre-recorded sample lessons and schedule a convenient home demo session.' },
+                { step: '04', title: 'Start a Trial & Choose Your Tutor', desc: 'Experience a 3–5 day tutor-fit trial, share feedback, and confirm regular monthly tuition.' }
+              ].map(s => `
+                <div class="bg-white rounded-3xl p-6 border border-indigo-100 relative shadow-sm">
+                  <span class="text-3xl font-black text-royal-600/15 absolute top-4 right-5">${s.step}</span>
+                  <div class="w-9 h-9 rounded-xl bg-coral-50 text-coral-600 font-bold text-xs flex items-center justify-center mb-4 border border-coral-200">
+                    Step ${s.step}
+                  </div>
+                  <h3 class="text-base font-bold font-display text-royal-950 mb-2">${s.title}</h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURED TUTORS -->
+        <section class="py-16 bg-white border-b border-indigo-100">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-2">
+                  ℹ️ Transparent Sample Demonstration Profiles
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-royal-950">
+                  Featured Home Tutors
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">
+                  Only approved tutors display the Verified badge. Pending applications show exact category status.
+                </p>
+              </div>
+              <button onclick="navigateTo('find-tutors')" class="text-sm font-bold text-royal-600 hover:text-coral-600 transition">
+                Explore All Tutors & Filters →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${state.tutors.slice(0, 3).map(t => renderTutorCardHTML(t)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- SAFETY & 100-POINT RUBRIC SECTION -->
+        <section class="py-16 hero-gradient text-white">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-6 space-y-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-amber-300 border border-white/20">
+                  🔒 Multi-Layer Child & Home Safety Architecture
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold font-display leading-tight">
+                  How TutorSaathi Verifies Identity, Qualifications & Teaching Ability
+                </h2>
+                <p class="text-sm text-indigo-100 leading-relaxed">
+                  Inviting a home tutor requires high trust. Instead of a blanket "verified" claim, TutorSaathi displays individual verification categories and protects student privacy at every stage.
+                </p>
+                <div class="space-y-3 pt-2">
+                  <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                    <h4 class="text-sm font-bold text-amber-300">1. Government Identity & Document Vault</h4>
+                    <p class="text-xs text-indigo-100 mt-0.5">Tutors submit ID and degree certificates to a private encrypted vault—never exposed publicly.</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                    <h4 class="text-sm font-bold text-amber-300">2. 100-Point Internal Teaching Evaluation</h4>
+                    <p class="text-xs text-indigo-100 mt-0.5">Evaluators score Subject Knowledge (25), Concept Explanation (25), Communication (20), Engagement (15), and Doubt Solving (15).</p>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                    <h4 class="text-sm font-bold text-amber-300">3. Guardian-Controlled Communication & Check-In</h4>
+                    <p class="text-xs text-indigo-100 mt-0.5">No unrestricted chat with minors. Home addresses stay hidden until booking confirmation.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="bg-indigo-950/90 rounded-3xl p-6 border border-indigo-800 shadow-2xl space-y-4">
+                  <div class="border-b border-indigo-800 pb-4">
+                    <h3 class="text-base font-bold font-display text-white">TutorSaathi 100-Point Teaching Evaluation Model</h3>
+                    <p class="text-xs text-indigo-300">Scored by authorised evaluators via demo lectures</p>
+                  </div>
+                  ${[
+                    { label: 'Subject Knowledge & Accuracy', max: 25, sample: 24, color: 'bg-emerald-400' },
+                    { label: 'Concept Explanation & Pedagogy', max: 25, sample: 23, color: 'bg-coral-500' },
+                    { label: 'Clarity of Communication', max: 20, sample: 18, color: 'bg-amber-400' },
+                    { label: 'Student Engagement & Patience', max: 15, sample: 14, color: 'bg-indigo-400' },
+                    { label: 'Real-Time Doubt Solving', max: 15, sample: 14, color: 'bg-emerald-400' }
+                  ].map(r => `
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-indigo-100">${r.label}</span>
+                        <span class="text-amber-300 font-bold">Max: ${r.max} pts</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-indigo-900 rounded-full overflow-hidden">
+                        <div class="h-full ${r.color} rounded-full" style="width: ${(r.sample / r.max) * 100}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                  <div class="p-3.5 rounded-2xl bg-indigo-900/70 border border-indigo-700 text-[11px] text-indigo-200">
+                    <strong>Transparency Disclaimer:</strong> Our 100-point score is an internal teaching assessment conducted by TutorSaathi evaluators to help parents compare pedagogy. It is distinct from university degrees or guaranteed exam outcomes.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="py-14 bg-gradient-to-r from-coral-600 via-coral-500 to-amber-500 text-white">
+          <div class="max-w-5xl mx-auto px-4 text-center space-y-5">
+            <h2 class="text-2xl sm:text-4xl font-extrabold font-display">Give Your Child the Right Guidance.</h2>
+            <p class="text-sm sm:text-base text-white/90 max-w-2xl mx-auto">
+              Compare verified home tutors, watch demo teaching videos, and begin with a structured tutor-fit trial before making a monthly commitment.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+              <button onclick="navigateTo('find-tutors')" class="px-7 py-3.5 rounded-2xl bg-royal-950 text-white font-bold text-sm hover:bg-royal-900 shadow-xl transition">
+                Find a Tutor Near You
+              </button>
+              <button onclick="navigateTo('become-tutor')" class="px-7 py-3.5 rounded-2xl bg-white text-royal-950 font-bold text-sm hover:bg-indigo-50 shadow-md transition">
+                Register as Tutor
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFindTutorsPage() {
+      const matched = getMatchedTutors();
+      const f = state.filters;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="hero-gradient text-white rounded-3xl p-6 mb-8 shadow-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Explainable Rule-Based Tutor Discovery</span>
+                <h1 class="text-2xl font-extrabold font-display mt-1">Find & Compare Home Tutors Near You</h1>
+                <p class="text-xs sm:text-sm text-indigo-100 mt-1 max-w-2xl">
+                  Our matching system prioritises subject-board relevance and multi-level verification status. Note: The nearest or highest-rated profile is not automatically the best fit—compare demo videos and conduct a 3–5 day fit trial.
+                </p>
+              </div>
+              <div class="shrink-0 bg-white/10 border border-white/20 rounded-2xl p-3.5 text-xs">
+                <p class="font-bold text-amber-300">📍 Maps Distance Engine: Demo Mode</p>
+                <p class="text-indigo-200 mt-0.5">Approximate radius calculated for Kanpur PIN codes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Filters -->
+            <aside class="lg:col-span-3">
+              <div class="bg-white rounded-3xl border border-indigo-100 p-5 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <h2 class="text-sm font-extrabold font-display text-royal-950">Filter Tutors</h2>
+                  <button onclick="resetFilters()" class="text-xs text-coral-600 font-bold hover:underline">Reset All</button>
+                </div>
+
+                <label class="flex items-center justify-between p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 cursor-pointer">
+                  <div>
+                    <span class="text-xs font-bold text-royal-950 block">Only Fully Verified</span>
+                    <span class="text-[11px] text-slate-600">Hide under-review profiles</span>
+                  </div>
+                  <input type="checkbox" ${f.onlyStrictlyVerified ? 'checked' : ''} onchange="state.filters.onlyStrictlyVerified = this.checked; renderApp()" class="w-4 h-4 accent-emerald-600 rounded" />
+                </label>
+
+                <div>
+                  <label class="block text-xs font-bold text-royal-900 mb-1">Class (1–12)</label>
+                  <select onchange="state.filters.classLevel = this.value; renderApp()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <option value="All">All Classes</option>
+                    ${[1,2,3,4,5,6,7,8,9,10,11,12].map(c => `<option value="${c}" ${f.classLevel == c ? 'selected' : ''}>Class ${c}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-royal-900 mb-1">Subject</label>
+                  <select onchange="state.filters.subject = this.value; renderApp()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <option value="All" ${f.subject === 'All' ? 'selected' : ''}>All Subjects</option>
+                    <option value="Mathematics" ${f.subject === 'Mathematics' ? 'selected' : ''}>Mathematics</option>
+                    <option value="Physics" ${f.subject === 'Physics' ? 'selected' : ''}>Physics</option>
+                    <option value="Science" ${f.subject === 'Science' ? 'selected' : ''}>Science</option>
+                    <option value="English" ${f.subject === 'English' ? 'selected' : ''}>English</option>
+                    <option value="Computer Science" ${f.subject === 'Computer Science' ? 'selected' : ''}>Computer Science</option>
+                    <option value="Accountancy" ${f.subject === 'Accountancy' ? 'selected' : ''}>Accountancy</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-royal-900 mb-1">Education Board</label>
+                  <select onchange="state.filters.board = this.value; renderApp()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                    <option value="All" ${f.board === 'All' ? 'selected' : ''}>All Boards (CBSE / ICSE / State)</option>
+                    <option value="CBSE" ${f.board === 'CBSE' ? 'selected' : ''}>CBSE</option>
+                    <option value="ICSE" ${f.board === 'ICSE' ? 'selected' : ''}>ICSE / ISC</option>
+                    <option value="State Board" ${f.board === 'State Board' ? 'selected' : ''}>State Board</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-royal-900 mb-1">Locality / PIN Code</label>
+                  <input type="text" placeholder="Swaroop Nagar, Kakadeo..." value=
